@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Web - Pemrograman Web Dasar</title>
+    
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #4facfe;
+            --secondary-color: #00f2fe;
+            --dark-blue: #007bff;
+            --text-dark: #333;
+            --bg-light: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 { font-size: 2.5rem; margin-bottom: 5px; }
+
+        nav {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.active {
+            background: white;
+            color: var(--dark-blue);
+            transform: translateY(-2px);
+        }
+
+        main {
+            max-width: 850px;
+            margin: -30px auto 40px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            min-height: 450px;
+        }
+
+        .content-section, .materi-detail {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 { color: var(--dark-blue); margin-bottom: 20px; border-left: 5px solid var(--primary-color); padding-left: 15px; }
+
+        /* List Styling */
+        .materi-item {
+            padding: 15px;
+            background: #fff;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #eee;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .materi-item:hover {
+            border-left-color: var(--primary-color);
+            background: #f0f7ff;
+            transform: translateX(5px);
+        }
+
+        /* Navigasi Next/Back */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-back { background: #6c757d; color: white; }
+        .btn-next { background: var(--dark-blue); color: white; }
+        .btn:hover { opacity: 0.8; transform: scale(1.05); }
+        .btn:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+
+        footer { background: #333; color: #fff; text-align: center; padding: 30px; margin-top: 50px; }
+
+        @media (max-width: 600px) {
+            nav { flex-direction: column; align-items: center; }
+            main { margin: 10px; margin-top: -20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Pemrograman Web Dasar</h1>
+        <p>Media Penyajian Materi Perkuliahan Interaktif</p>
+        <nav>
+            <a onclick="showSection('home')" id="nav-home" class="active">Beranda</a>
+            <a onclick="showSection('materi-list-section')" id="nav-materi">Materi</a>
+            <a onclick="showSection('tentang')" id="nav-tentang">Tentang</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="content-section active">
+            <h2>Selamat Datang</h2>
+            <p>Silakan pilih menu <b>Materi</b> untuk mulai belajar atau klik tombol di bawah ini.</p>
+            <button class="btn btn-next" onclick="showSection('materi-list-section')">Mulai Belajar</button>
+        </section>
+
+        <section id="materi-list-section" class="content-section">
+            <h2>Daftar Materi</h2>
+            <div class="materi-item" onclick="showMateri(1)"><strong>Pertemuan 1:</strong> Pengenalan Web</div>
+            <div class="materi-item" onclick="showMateri(2)"><strong>Pertemuan 2:</strong> Dasar-dasar HTML</div>
+            <div class="materi-item" onclick="showMateri(3)"><strong>Pertemuan 3:</strong> Teks, Gambar, & Hyperlink</div>
+            <div class="materi-item" onclick="showMateri(4)"><strong>Pertemuan 4:</strong> CSS Dasar</div>
+            <div class="materi-item" onclick="showMateri(5)"><strong>Pertemuan 5:</strong> Layout & Responsive</div>
+            <div class="materi-item" onclick="showMateri(6)"><strong>Pertemuan 6:</strong> JavaScript Dasar</div>
+        </section>
+
+        <section id="materi-detail-section" class="content-section">
+            <div id="materi-content">
+                </div>
+            
+            <div class="nav-buttons">
+                <button id="btn-prev" class="btn btn-back" onclick="prevMateri()">← Kembali</button>
+                <button id="btn-next" class="btn btn-next" onclick="nextMateri()">Selanjutnya →</button>
+            </div>
+        </section>
+
+        <section id="tentang" class="content-section">
+            <h2>Tentang Mata Kuliah</h2>
+            <p>Mata kuliah ini membahas HTML, CSS, dan JS untuk membangun web responsif.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 - Website UAS Pemrograman Web</p>
+    </footer>
+
+    <script>
+        const materiData = [
+            { id: 1, title: "Pertemuan 1: Pengenalan Web", content: "Membahas sejarah internet, cara kerja browser, dan pengenalan HTTP/HTTPS." },
+            { id: 2, title: "Pertemuan 2: Dasar-dasar HTML", content: "Mempelajari struktur dokumen HTML, tag head, body, dan elemen dasar lainnya." },
+            { id: 3, title: "Pertemuan 3: Teks, Gambar, dan Hyperlink", content: "Cara menambahkan konten multimedia dan menghubungkan antar halaman web." },
+            { id: 4, title: "Pertemuan 4: CSS Dasar", content: "Mengenal Selector, Property, dan Value untuk mempercantik tampilan web." },
+            { id: 5, title: "Pertemuan 5: Layout dan Responsive Design", content: "Menggunakan Flexbox dan Media Queries agar web tampil rapi di HP." },
+            { id: 6, title: "Pertemuan 6: JavaScript Dasar", content: "Pengenalan variabel, fungsi, dan manipulasi DOM sederhana." }
+        ];
+
+        let currentMateriIndex = 0;
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            // Logika highlight nav
+            if(sectionId.includes('materi')) document.getElementById('nav-materi').classList.add('active');
+            else if(document.getElementById('nav-' + sectionId)) document.getElementById('nav-' + sectionId).classList.add('active');
+        }
+
+        function showMateri(id) {
+            currentMateriIndex = materiData.findIndex(m => m.id === id);
+            renderMateri();
+            showSection('materi-detail-section');
+        }
+
+        function renderMateri() {
+            const materi = materiData[currentMateriIndex];
+            document.getElementById('materi-content').innerHTML = `
+                <h2>${materi.title}</h2>
+                <p>${materi.content}</p>
+                <div style="background: #f9f9f9; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                    <p><i>Bagian ini adalah detail isi dari ${materi.title}. Anda dapat menambahkan teks yang lebih panjang di sini sesuai modul kuliah.</i></p>
+                </div>
+            `;
+
+            // Atur tombol Back
+            const btnPrev = document.getElementById('btn-prev');
+            if (currentMateriIndex === 0) {
+                btnPrev.innerHTML = "← Daftar Materi";
+                btnPrev.onclick = () => showSection('materi-list-section');
+            } else {
+                btnPrev.innerHTML = "← Sebelumnya";
+                btnPrev.onclick = prevMateri;
+            }
+
+            // Atur tombol Next
+            const btnNext = document.getElementById('btn-next');
+            if (currentMateriIndex === materiData.length - 1) {
+                btnNext.innerHTML = "Selesai (Tentang) →";
+                btnNext.onclick = () => showSection('tentang');
+            } else {
+                btnNext.innerHTML = "Selanjutnya →";
+                btnNext.onclick = nextMateri;
+            }
+        }
+
+        function nextMateri() {
+            if (currentMateriIndex < materiData.length - 1) {
+                currentMateriIndex++;
+                renderMateri();
+                window.scrollTo({ top: 100, behavior: 'smooth' });
+            }
+        }
+
+        function prevMateri() {
+            if (currentMateriIndex > 0) {
+                currentMateriIndex--;
+                renderMateri();
+                window.scrollTo({ top: 100, behavior: 'smooth' });
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            console.log("Sistem Navigasi Siap.");
+        });
+    </script>
+</body>
+</html>
